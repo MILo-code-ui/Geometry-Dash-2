@@ -32,7 +32,7 @@ button:active{transform:translateY(1px)}.keys{margin-top:15px;color:#8196bd;font
  <div class="top"><div class="logo">NEON<b>/</b>DASH</div><div class="meta">LEVEL 01<strong id="percent">0%</strong></div></div>
  <div class="progress"><i id="progress"></i></div>
  <div class="bottom">FOUNDATION BUILD · NEON DISTRICT</div>
- <button id="jump" aria-label="Jump">↑</button>
+ <button id="jump" aria-label="Jump" style="display:none">↑</button>
 </div>
 <div class="overlay off" id="overlay"><section class="panel"><h1 id="title">RUN OVER</h1><p id="desc">Try again.</p><button id="play">RETRY</button><div class="keys">SPACE · W · ↑ · CLICK · TAP TO JUMP</div><button id="back" class="menu-small">LEVEL SELECT</button></section></div>
 <section id="mainMenu" class="screen"><div class="menu-panel"><h1>NEON<span>/</span>DASH</h1><p>A new rhythm platformer experience.<br>One tap. One beat. One perfect run.</p><button class="menu-btn" id="openLevels">▶ &nbsp; PLAY</button><div class="keys">NEON DISTRICT · READY WHEN YOU ARE</div></div></section>
@@ -107,7 +107,7 @@ function draw(){
  for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/.9);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size)}ctx.globalAlpha=1;ctx.restore();
 }
 function frame(t){const dt=Math.min((t-last)/1000||0,.032);last=t;update(dt);draw();requestAnimationFrame(frame)}
-play.addEventListener('click',start);document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+play.addEventListener('click',start);document.getElementById('openLevels').addEventListener('click',()=>{document.getElementById('mainMenu').classList.add('off');document.getElementById('levelSelect').classList.remove('off')});document.getElementById('backHome').addEventListener('click',()=>{document.getElementById('levelSelect').classList.add('off');document.getElementById('mainMenu').classList.remove('off')});document.getElementById('playLevel1').addEventListener('click',start);document.getElementById('back').addEventListener('click',()=>{overlay.classList.add('off');document.getElementById('jump').style.display='none';document.getElementById('levelSelect').classList.remove('off');state='menu'});document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
 window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}if(e.code==='Enter'&&state!=='playing')start()});
 reset();requestAnimationFrame(frame);
