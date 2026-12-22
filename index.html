@@ -1,117 +1,49 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080a18">
-<title>NEON DASH — Geometry Dash 2</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080a18"><title>NEON DASH — Rhythm Platformer</title>
 <style>
-:root{color-scheme:dark;--cyan:#42f5ff;--pink:#ff43d1;--violet:#8c63ff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070914;color:#effaff;font-family:Inter,system-ui,Segoe UI,sans-serif}
-body{display:grid;place-items:center}#game-wrap{position:relative;width:min(100vw,1200px);height:min(100vh,760px);overflow:hidden;background:#080b1b;border:1px solid #26345d;box-shadow:0 0 55px #334cff30}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;inset:0;pointer-events:none}.top{position:absolute;top:17px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:1000;letter-spacing:.2em;font-size:clamp(16px,2.4vw,25px);text-shadow:0 0 18px #42f5ff80}.logo b{color:var(--cyan)}
-.meta{text-align:right;color:#9aafd1;font-size:11px;letter-spacing:.15em}.meta strong{display:block;color:white;font-size:17px;letter-spacing:.04em}
-.progress{position:absolute;top:62px;left:22px;right:22px;height:5px;border-radius:8px;background:#ffffff18;overflow:hidden}.progress>i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--cyan)}
-.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#05081740}.overlay.off{display:none}.screen{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#050817b8}.screen.off{display:none}.menu-panel{width:min(650px,96%);padding:clamp(20px,4vw,36px);border:1px solid #5362a588;border-radius:22px;background:#090e22ed;box-shadow:0 0 45px #524dff35;text-align:center;backdrop-filter:blur(10px)}.menu-panel h1{font-size:clamp(36px,7vw,66px);margin:0 0 10px;letter-spacing:.1em}.menu-panel h1 span{color:#42f5ff}.menu-panel p{color:#a6b8d8;line-height:1.5}.menu-btn{border:0;border-radius:11px;padding:14px 28px;background:linear-gradient(110deg,#42f5ff,#a5fff7);color:#06111c;font-weight:950;letter-spacing:.13em;cursor:pointer;box-shadow:0 0 22px #42f5ff50}.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;text-align:left}.level-card{padding:12px;border:1px solid #42517c;border-radius:14px;background:linear-gradient(145deg,#172348,#0b1026)}.level-art{height:78px;border-radius:9px;margin-bottom:10px;background:linear-gradient(135deg,#10275a,#351044);position:relative;overflow:hidden}.level-art:after{content:'◆ ▲ ◆';position:absolute;top:23px;left:8px;color:#ff43d1;font-size:19px;text-shadow:0 0 12px #ff43d1}.level-card h3{font-size:13px;margin:0 0 5px}.level-card p{font-size:11px;margin:0 0 10px}.level-card button{width:100%;padding:10px 5px;font-size:10px}.level-card button:disabled{background:#29314d;color:#7d89a9;box-shadow:none;cursor:not-allowed}.level-card:nth-child(2) .level-art{filter:hue-rotate(55deg)}.level-card:nth-child(3) .level-art{filter:hue-rotate(120deg)}.menu-small{margin-top:14px;background:transparent;color:#9fb4d5;border:1px solid #5362a5;padding:9px 14px;border-radius:9px;cursor:pointer}@media(max-width:620px){.level-grid{grid-template-columns:1fr;gap:8px}.level-card{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:9px;padding:8px}.level-art{height:55px;margin:0}.level-art:after{font-size:12px;top:19px;left:3px}.level-card p{margin:0}.level-card button{width:auto}.menu-panel{max-height:94%;overflow:auto}}.screen{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#050817a8}.screen.off{display:none}.menu-panel{width:min(650px,96%);padding:clamp(20px,4vw,36px);border:1px solid #5362a588;border-radius:22px;background:#090e22ed;box-shadow:0 0 45px #524dff35;text-align:center;backdrop-filter:blur(10px)}.menu-panel h1{font-size:clamp(36px,7vw,66px);margin:0 0 10px;letter-spacing:.1em}.menu-panel h1 span{color:#42f5ff}.menu-panel p{color:#a6b8d8;line-height:1.5}.menu-btn{border:0;border-radius:11px;padding:14px 28px;background:linear-gradient(110deg,#42f5ff,#a5fff7);color:#06111c;font-weight:950;letter-spacing:.13em;cursor:pointer;box-shadow:0 0 22px #42f5ff50}.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;text-align:left}.level-card{padding:12px;border:1px solid #42517c;border-radius:14px;background:linear-gradient(145deg,#172348,#0b1026)}.level-art{height:78px;border-radius:9px;margin-bottom:10px;background:linear-gradient(135deg,#10275a,#351044);position:relative;overflow:hidden}.level-art:after{content:'◆  ▲  ◆';position:absolute;top:23px;left:8px;color:#ff43d1;font-size:19px;text-shadow:0 0 12px #ff43d1}.level-card h3{font-size:13px;margin:0 0 5px}.level-card p{font-size:11px;margin:0 0 10px}.level-card button{width:100%;padding:10px 5px;font-size:10px}.level-card button:disabled{background:#29314d;color:#7d89a9;box-shadow:none;cursor:not-allowed}.level-card:nth-child(2) .level-art{filter:hue-rotate(55deg)}.level-card:nth-child(3) .level-art{filter:hue-rotate(120deg)}.menu-small{margin-top:14px;background:transparent;color:#9fb4d5;border:1px solid #5362a5;padding:9px 14px;border-radius:9px;cursor:pointer}@media(max-width:620px){.level-grid{grid-template-columns:1fr;gap:8px}.level-card{display:grid;grid-template-columns:65px 1fr auto;align-items:center;gap:9px;padding:8px}.level-art{height:55px;margin:0}.level-art:after{font-size:12px;top:19px;left:3px}.level-card p{margin:0}.level-card button{width:auto}.menu-panel{max-height:94%;overflow:auto}}
-.panel{width:min(460px,94%);padding:28px;border:1px solid #5362a588;border-radius:20px;background:#090e22eF;box-shadow:0 0 45px #524dff25;text-align:center;backdrop-filter:blur(10px)}
-h1{margin:0 0 10px;font-size:clamp(30px,6vw,55px);letter-spacing:.09em;text-shadow:0 0 22px #42f5ff70}
-p{margin:0 0 21px;color:#a6b8d8;line-height:1.55}
-button{pointer-events:auto;border:0;border-radius:11px;padding:13px 24px;background:linear-gradient(110deg,var(--cyan),#a5fff7);color:#06111c;font-weight:950;letter-spacing:.13em;cursor:pointer;box-shadow:0 0 22px #42f5ff50}
-button:active{transform:translateY(1px)}.keys{margin-top:15px;color:#8196bd;font-size:10px;letter-spacing:.13em}
-.bottom{position:absolute;bottom:15px;left:20px;color:#6f83aa;font-size:10px;letter-spacing:.13em}
-#jump{position:absolute;right:16px;bottom:18px;width:62px;height:62px;border-radius:50%;padding:0;font-size:24px;opacity:.78}
-@media(min-width:800px){#jump{opacity:.3}}@media(max-width:600px){.top{top:13px;left:14px;right:14px}.progress{top:53px;left:14px;right:14px}.panel{padding:23px 18px}.bottom{left:12px;bottom:10px}}
-</style>
-</head>
-<body>
-<div id="game-wrap">
-<canvas id="game" aria-label="Neon Dash game canvas"></canvas>
-<div class="hud">
- <div class="top"><div class="logo">NEON<b>/</b>DASH</div><div class="meta">LEVEL 01<strong id="percent">0%</strong></div></div>
- <div class="progress"><i id="progress"></i></div>
- <div class="bottom">FOUNDATION BUILD · NEON DISTRICT</div>
- <button id="jump" aria-label="Jump" style="display:none">↑</button>
-</div>
-<div class="overlay off" id="overlay"><section class="panel"><h1 id="title">RUN OVER</h1><p id="desc">Try again.</p><button id="play">RETRY</button><div class="keys">SPACE · W · ↑ · CLICK · TAP TO JUMP</div><button id="back" class="menu-small">LEVEL SELECT</button></section></div>
-<section id="mainMenu" class="screen"><div class="menu-panel"><h1>NEON<span>/</span>DASH</h1><p>A new rhythm platformer experience.<br>One tap. One beat. One perfect run.</p><button class="menu-btn" id="openLevels">▶ &nbsp; PLAY</button><div class="keys">NEON DISTRICT · READY WHEN YOU ARE</div></div></section>
-<section id="levelSelect" class="screen off"><div class="menu-panel"><h1 style="font-size:clamp(25px,4vw,38px)">SELECT LEVEL</h1><div class="level-grid">
-<article class="level-card"><div class="level-art"></div><h3>01 · NEON START</h3><p>Easy · First steps</p><button class="menu-btn" id="playLevel1">PLAY ▶</button></article>
-<article class="level-card"><div class="level-art"></div><h3>02 · PULSE RUN</h3><p>Normal · Coming soon</p><button disabled>LOCKED</button></article>
-<article class="level-card"><div class="level-art"></div><h3>03 · CYBER RUSH</h3><p>Hard · Coming soon</p><button disabled>LOCKED</button></article>
-</div><button class="menu-small" id="backHome">← MAIN MENU</button></div></section>
-</div>
-<script>
+:root{--cyan:#42f5ff;--pink:#ff43d1;--violet:#9567ff}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070914;color:#effaff;font-family:Inter,system-ui,Segoe UI,sans-serif}body{display:grid;place-items:center}button{font:inherit;cursor:pointer}#game-wrap{position:relative;width:min(100vw,1200px);height:min(100vh,760px);overflow:hidden;background:#080b1b;border:1px solid #26345d;box-shadow:0 0 55px #334cff30}canvas{width:100%;height:100%;display:block;touch-action:none}.hud{position:absolute;inset:0;pointer-events:none}.top{position:absolute;top:15px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:1000;letter-spacing:.2em}.logo b{color:var(--cyan)}.meta{text-align:right;color:#a8b9d8;font-size:11px}.meta strong{display:block;color:white;font-size:17px}.progress{position:absolute;top:54px;left:20px;right:20px;height:5px;background:#ffffff20;border-radius:9px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink))}.bottom{position:absolute;bottom:12px;left:18px;color:#8093b8;font-size:10px;letter-spacing:.12em}.screen,.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#050817c9}.off{display:none!important}.panel{width:min(760px,96%);max-height:95%;overflow:auto;padding:clamp(18px,3vw,32px);border:1px solid #5362a588;border-radius:22px;background:#090e22f2;box-shadow:0 0 45px #524dff35;text-align:center;backdrop-filter:blur(12px)}h1{font-size:clamp(32px,7vw,68px);letter-spacing:.1em;margin:0 0 8px}h1 span{color:var(--cyan)}p{color:#a6b8d8;line-height:1.5;margin:8px 0 20px}.btn{border:0;border-radius:11px;padding:13px 24px;background:linear-gradient(110deg,var(--cyan),#a5fff7);color:#06111c;font-weight:950;letter-spacing:.12em;box-shadow:0 0 22px #42f5ff50}.btn.secondary{background:#172448;color:#dceaff;border:1px solid #5362a5;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0;text-align:left}.level{padding:12px;border:1px solid #42517c;border-radius:14px;background:linear-gradient(145deg,#172348,#0b1026)}.art{height:70px;border-radius:9px;margin-bottom:10px;background:linear-gradient(135deg,#10275a,#351044);position:relative;overflow:hidden}.art:after{content:'◆  ▲  ◆';position:absolute;top:19px;left:10px;color:var(--pink);font-size:20px;text-shadow:0 0 12px var(--pink)}.level h3{font-size:13px;margin:5px 0}.level small{color:#9fb1d0}.level .btn{width:100%;margin-top:10px;padding:10px;font-size:11px}.stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#9fb5d7;font-size:12px;margin:12px}.keys{font-size:10px;letter-spacing:.12em;color:#8093b8;margin-top:16px}#jump{position:absolute;right:16px;bottom:18px;width:64px;height:64px;border:1px solid #a5ffff;border-radius:50%;background:#42f5ffbb;color:#071321;font-size:25px;pointer-events:auto}#pause{position:absolute;right:20px;top:78px;pointer-events:auto;background:#101b3b;color:white;border:1px solid #5362a5;border-radius:8px;padding:7px 12px}@media(max-width:650px){.levels{grid-template-columns:1fr;gap:8px}.level{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:9px;padding:8px}.art{height:52px;margin:0}.art:after{font-size:13px;top:17px;left:4px}.level .btn{width:auto;margin:0}.panel{max-height:94%}.top{left:12px;right:12px}.progress{left:12px;right:12px}}
+</style></head><body><div id="game-wrap"><canvas id="game"></canvas><div class="hud"><div class="top"><div class="logo">NEON<b>/</b>DASH</div><div class="meta"><span id="levelName">NEON START</span><strong id="percent">0%</strong></div></div><div class="progress"><i id="bar"></i></div><div class="bottom" id="hudHint">ORIGINAL RHYTHM PLATFORMER</div><button id="pause" class="off">Ⅱ</button><button id="jump" class="off" aria-label="Jump">↑</button></div>
+<section class="screen" id="home"><div class="panel"><h1>NEON<span>/</span>DASH</h1><p>Find the beat. Read the pattern. Make the run.</p><div class="stats"><span>✦ 5 ORIGINAL LEVELS</span><span>◈ PRACTICE MODE</span><span>⌁ 3 GAME MODES</span></div><button class="btn" id="goLevels">▶ PLAY</button><div class="keys">SPACE / ↑ / W / CLICK / TAP TO JUMP</div></div></section>
+<section class="screen off" id="select"><div class="panel"><h1 style="font-size:clamp(25px,4vw,38px)">LEVEL SELECT</h1><div class="levels" id="levelCards"></div><div class="row"><button class="btn secondary" id="homeBtn">← MAIN MENU</button><button class="btn secondary" id="practiceToggle">PRACTICE: OFF</button></div></div></section>
+<section class="overlay off" id="overlay"><div class="panel"><h1 id="endTitle">TRY AGAIN</h1><p id="endDesc"></p><div class="stats" id="endStats"></div><div class="row"><button class="btn" id="retry">RETRY</button><button class="btn secondary" id="toSelect">LEVEL SELECT</button></div></div></section>
+</div><script>
 (()=>{'use strict';
-const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),wrap=document.querySelector('#game-wrap');
-const overlay=document.querySelector('#overlay'),play=document.querySelector('#play'),title=document.querySelector('#title'),desc=document.querySelector('#desc');
-const progress=document.querySelector('#progress'),percent=document.querySelector('#percent');
-let W=960,H=600,dpr=1,last=0,state='menu',camera=0,attempt=1,particles=[],shake=0;
-const player={x:150,y:0,size:34,vy:0,angle:0,onGround:true};
-const SPEED=350,GRAVITY=2050,JUMP=-735,LEVEL_END=4700;
-const floor=()=>H-112;
-// Layout uses world coordinates. Types: spike, double, block, triple.
-const obstacles=[
- {x:570,type:'spike'},{x:850,type:'double'},{x:1190,type:'block'},
- {x:1480,type:'spike'},{x:1730,type:'triple'},{x:2110,type:'block'},
- {x:2400,type:'double'},{x:2730,type:'spike'},{x:3000,type:'triple'},
- {x:3390,type:'block'},{x:3690,type:'double'},{x:4020,type:'spike'},
- {x:4270,type:'triple'}
+const $=s=>document.querySelector(s),canvas=$('#game'),ctx=canvas.getContext('2d'),wrap=$('#game-wrap');
+const screens={home:$('#home'),select:$('#select'),overlay:$('#overlay')};
+let W=960,H=600,dpr=1,state='menu',cam=0,last=0,levelIndex=0,practice=false,checkpoint=0,particles=[],shake=0,attempt=1,coins=0,gotCoins=new Set(),best=JSON.parse(localStorage.getItem('nd-best')||'{}'),unlocked=+(localStorage.getItem('nd-unlocked')||0);
+const levels=[
+{name:'NEON START',difficulty:'EASY',length:4200,color:'#42f5ff',accent:'#ff43d1',pattern:[['spike',520],['double',790],['block',1080],['spike',1400],['triple',1680],['block',2070],['double',2380],['spike',2750],['triple',3050],['block',3500],['double',3800]]},
+{name:'PULSE RUN',difficulty:'NORMAL',length:4700,color:'#a77aff',accent:'#42f5ff',pattern:[['double',480],['spike',760],['block',1020],['triple',1320],['double',1700],['block',2050],['triple',2390],['spike',2790],['block',3150],['double',3520],['triple',3900],['block',4300]]},
+{name:'VOLT CIRCUIT',difficulty:'HARD',length:5100,color:'#ff43d1',accent:'#ffe45e',pattern:[['triple',470],['block',760],['double',1030],['triple',1350],['block',1740],['double',2090],['triple',2450],['block',2820],['double',3200],['triple',3560],['block',3990],['triple',4440]]},
+{name:'GRAVITY SHIFT',difficulty:'HARDER',length:5400,color:'#ffe45e',accent:'#8b7aff',pattern:[['portal',500,'ship'],['spike',800],['block',1100],['spike',1430],['portal',1750,'cube'],['triple',2050],['double',2440],['portal',2800,'ball'],['block',3100],['spike',3500],['portal',3900,'cube'],['triple',4250],['double',4700]]},
+{name:'NIGHT DRIVE',difficulty:'INSANE',length:5900,color:'#ff5a79',accent:'#42f5ff',pattern:[['triple',480],['double',760],['block',1040],['triple',1350],['double',1710],['block',2050],['triple',2410],['double',2780],['block',3140],['triple',3500],['double',3900],['block',4300],['triple',4700],['double',5150]]}
 ];
-function resize(){const r=wrap.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(state!=='playing')player.y=floor()-player.size}
-new ResizeObserver(resize).observe(wrap);resize();
-function reset(){camera=0;player.y=floor()-player.size;player.vy=0;player.angle=0;player.onGround=true;particles=[];shake=0;progress.style.width='0%';percent.textContent='0%'}
-function start(){reset();state='playing';overlay.classList.add('off');document.getElementById('mainMenu').classList.add('off');document.getElementById('levelSelect').classList.add('off');document.getElementById('jump').style.display='block'}
-function showEnd(won){state=won?'won':'dead';attempt++;title.textContent=won?'LEVEL COMPLETE':'TRY AGAIN';desc.textContent=won?'Sector cleared. Your timing is getting sharper.':'A collision ended this run. Restart and adjust your jump timing.';play.textContent='RESTART';overlay.classList.remove('off')}
-function emit(x,y,color,n=10){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=70+Math.random()*230;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+Math.random()*.55,color,size:2+Math.random()*3})}}
-function jump(){if(state!=='playing'){start();return}if(player.onGround){player.vy=JUMP;player.onGround=false;emit(player.x+player.size/2,player.y+player.size,'#42f5ff',7)}}
-function hit(ax,ay,aw,ah,bx,by,bw,bh){return ax<bx+bw&&ax+aw>bx&&ay<by+bh&&ay+ah>by}
-function update(dt){
- if(state!=='playing')return;
- camera+=SPEED*dt;player.vy+=GRAVITY*dt;player.y+=player.vy*dt;
- const gy=floor();if(player.y+player.size>=gy){player.y=gy-player.size;player.vy=0;player.onGround=true}
- if(!player.onGround)player.angle+=dt*6.2;else player.angle=Math.round(player.angle/(Math.PI/2))*(Math.PI/2);
- for(const ob of obstacles){const sx=ob.x-camera+player.x;if(sx<-100||sx>W+100)continue;
-  const count=ob.type==='double'?2:ob.type==='triple'?3:1;
-  for(let i=0;i<count;i++){const ox=sx+i*37;
-   if(ob.type==='block'){if(hit(player.x+5,player.y+5,player.size-10,player.size-10,ox,gy-48,40,48)){emit(player.x+17,player.y+17,'#ff43d1',24);shake=9;showEnd(false);return}}
-   else{const px=player.x+5,py=player.y+7,pw=player.size-10,ph=player.size-12;if(hit(px,py,pw,ph,ox+5,gy-31,28,31)){emit(player.x+17,player.y+17,'#ff43d1',24);shake=9;showEnd(false);return}}
-  }
- }
- for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);shake=Math.max(0,shake-dt*30);
- const pct=Math.min(100,Math.floor(camera/(LEVEL_END-player.x)*100));progress.style.width=pct+'%';percent.textContent=pct+'%';
- if(camera>=LEVEL_END-player.x){emit(W*.72,H*.4,'#42f5ff',40);showEnd(true)}
-}
-function draw(){
- const gy=floor();ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
- const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#080b1d');bg.addColorStop(1,'#171039');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- // Stars and parallax skyline
- for(let i=0;i<55;i++){const x=(i*173-camera*.08)%(W+20);const xx=(x+W+20)%(W+20);const y=75+(i*47%Math.max(100,gy-100));ctx.fillStyle=i%3?'#879cff44':'#42f5ff66';ctx.fillRect(xx,y,2,2)}
- for(let i=0;i<24;i++){const x=((i*91-camera*.16)%(W+100)+W+100)%(W+100)-50,bh=45+(i*31%115);ctx.fillStyle=i%2?'#111b3d':'#151438';ctx.fillRect(x,gy-bh-18,48,bh);ctx.fillStyle='#42f5ff22';for(let y=gy-bh-8;y<gy-25;y+=15)ctx.fillRect(x+8,y,5,5)}
- ctx.strokeStyle='#42f5ff12';ctx.lineWidth=1;for(let x=-(camera*.3%48);x<W;x+=48){ctx.beginPath();ctx.moveTo(x,70);ctx.lineTo(x,gy);ctx.stroke()}for(let y=100;y<gy;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
- // Floor
- ctx.fillStyle='#0b1230';ctx.fillRect(0,gy,W,H-gy);ctx.shadowBlur=18;ctx.shadowColor='#42f5ff';ctx.fillStyle='#42f5ff';ctx.fillRect(0,gy,W,3);ctx.shadowBlur=0;
- for(let x=-(camera%52);x<W;x+=52){ctx.fillStyle='#29335e';ctx.fillRect(x,gy+25,28,2)}
- // Obstacles
- for(const ob of obstacles){const x=ob.x-camera+player.x;if(x<-110||x>W+110)continue;const count=ob.type==='double'?2:ob.type==='triple'?3:1;
-  for(let i=0;i<count;i++){const ox=x+i*37;ctx.save();ctx.shadowBlur=17;ctx.shadowColor='#ff43d1';ctx.fillStyle='#ff43d1';ctx.strokeStyle='#ffd8f7';ctx.lineWidth=2;
-   if(ob.type==='block'){ctx.fillRect(ox,gy-48,40,48);ctx.strokeRect(ox,gy-48,40,48);ctx.fillStyle='#3a1745';ctx.fillRect(ox+8,gy-38,24,7)}
-   else{ctx.beginPath();ctx.moveTo(ox,gy);ctx.lineTo(ox+18.5,gy-39);ctx.lineTo(ox+37,gy);ctx.closePath();ctx.fill();ctx.stroke()}
-   ctx.restore()}
- }
- // Finish portal
- const fx=LEVEL_END-camera+player.x;if(fx<W+100){ctx.save();ctx.shadowBlur=26;ctx.shadowColor='#42f5ff';ctx.strokeStyle='#42f5ff';ctx.lineWidth=5;ctx.strokeRect(fx-19,gy-132,38,132);ctx.strokeStyle='#ff43d1';ctx.lineWidth=2;ctx.strokeRect(fx-11,gy-124,22,124);ctx.restore()}
- // Cube
- ctx.save();ctx.translate(player.x+player.size/2,player.y+player.size/2);ctx.rotate(player.angle);ctx.shadowBlur=23;ctx.shadowColor='#42f5ff';ctx.fillStyle='#42f5ff';ctx.fillRect(-17,-17,34,34);ctx.shadowBlur=0;ctx.strokeStyle='#e8ffff';ctx.lineWidth=2;ctx.strokeRect(-17,-17,34,34);ctx.fillStyle='#09233b';ctx.fillRect(-9,-7,5,7);ctx.fillRect(5,-7,5,7);ctx.restore();
- for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/.9);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size)}ctx.globalAlpha=1;ctx.restore();
-}
-function frame(t){const dt=Math.min((t-last)/1000||0,.032);last=t;update(dt);draw();requestAnimationFrame(frame)}
-play.addEventListener('click',start);document.getElementById('openLevels').addEventListener('click',()=>{document.getElementById('mainMenu').classList.add('off');document.getElementById('levelSelect').classList.remove('off')});document.getElementById('backHome').addEventListener('click',()=>{document.getElementById('levelSelect').classList.add('off');document.getElementById('mainMenu').classList.remove('off')});document.getElementById('playLevel1').addEventListener('click',start);document.getElementById('back').addEventListener('click',()=>{overlay.classList.add('off');document.getElementById('jump').style.display='none';document.getElementById('levelSelect').classList.remove('off');state='menu'});document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}if(e.code==='Enter'&&state!=='playing')start()});
-reset();requestAnimationFrame(frame);
+let mode='cube';const player={x:150,y:0,size:32,vy:0,angle:0,ground:true};
+const floor=()=>H-108,level=()=>levels[levelIndex],speed=370,gravity=2050;
+function resize(){const r=wrap.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(state!=='playing')player.y=floor()-player.size}new ResizeObserver(resize).observe(wrap);resize();
+function show(which){Object.values(screens).forEach(x=>x.classList.add('off'));if(which)screens[which].classList.remove('off')}
+function save(){localStorage.setItem('nd-best',JSON.stringify(best));localStorage.setItem('nd-unlocked',String(unlocked))}
+function renderLevels(){$('#levelCards').innerHTML=levels.map((l,i)=>'<article class="level"><div class="art" style="background:linear-gradient(135deg,'+l.color+'33,'+l.accent+'33)"></div><div><h3>0'+(i+1)+' · '+l.name+'</h3><small>'+l.difficulty+' · '+(best[i]||0)+'% BEST</small></div><button class="btn" data-level="'+i+'" '+(i>unlocked?'disabled':'')+'>'+(i>unlocked?'LOCKED':'PLAY ▶')+'</button></article>').join('');$('#levelCards').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(+b.dataset.level))}
+function resetRun(fromCheckpoint=false){cam=fromCheckpoint?checkpoint:0;player.y=floor()-player.size;player.vy=0;player.angle=0;player.ground=true;mode='cube';particles=[];shake=0;coins=0;gotCoins=new Set();$('#bar').style.width='0%';$('#percent').textContent='0%'}
+function start(i=levelIndex){levelIndex=i;attempt++;checkpoint=0;resetRun();state='playing';show(null);$('#jump').classList.remove('off');$('#pause').classList.remove('off');$('#levelName').textContent=level().name;$('#hudHint').textContent=practice?'PRACTICE RUN · CHECKPOINTS ENABLED':'NORMAL RUN'}
+function end(won){state=won?'won':'dead';$('#jump').classList.add('off');$('#pause').classList.add('off');const pct=Math.min(100,Math.floor(cam/level().length*100));best[levelIndex]=Math.max(best[levelIndex]||0,pct);if(won){best[levelIndex]=100;unlocked=Math.max(unlocked,Math.min(levels.length-1,levelIndex+1))}save();$('#endTitle').textContent=won?'LEVEL COMPLETE!':'RUN ENDED';$('#endDesc').textContent=won?'Sector cleared. The next challenge is ready.':'You reached '+pct+'%. Learn the pattern and try again.';$('#endStats').textContent='ATTEMPT '+attempt+' · '+pct+'% · '+coins+' / 3 SHARDS';$('#retry').textContent=won?'PLAY AGAIN':'RETRY';show('overlay')}
+function emit(x,y,color,n=10){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=60+Math.random()*220;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.4+Math.random()*.5,color,size:2+Math.random()*3})}}
+function jump(){if(state!=='playing')return;if(mode==='ship'){player.vy=-520;return}if(player.ground){player.vy=mode==='ball'?650:-740;player.ground=false;emit(player.x+16,player.y+30,level().color,6)}}
+function rectHit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function update(dt){if(state!=='playing')return;cam+=speed*dt;const gy=floor();if(mode==='ship'){player.vy+=gravity*.78*dt;player.y+=player.vy*dt;player.y=Math.max(85,Math.min(gy-player.size,player.y));player.ground=false}else{player.vy+=gravity*dt;player.y+=player.vy*dt;if(player.y+player.size>=gy){player.y=gy-player.size;player.vy=0;player.ground=true}else player.ground=false}
+player.angle=player.ground?Math.round(player.angle/(Math.PI/2))*Math.PI/2:player.angle+dt*6;
+for(const ob of level().pattern){let x=ob[1]-cam+player.x;if(x<-100||x>W+100)continue;let type=ob[0];if(type==='portal'){if(x<player.x+player.size&&x+24>player.x){mode=ob[2];ob[1]=-99999}continue}let count=type==='double'?2:type==='triple'?3:1;for(let k=0;k<count;k++){let ox=x+k*37,b=type==='block'?{x:ox,y:gy-47,w:39,h:47}:{x:ox+5,y:gy-30,w:27,h:30};if(rectHit({x:player.x+5,y:player.y+5,w:player.size-10,h:player.size-10},b)){emit(player.x+16,player.y+16,level().accent,22);shake=8;if(practice&&checkpoint>0){resetRun(true);return}end(false);return}}}
+for(let i=0;i<3;i++){let cx=900+i*1450;if(!gotCoins.has(i)&&Math.abs(cx-cam-player.x)<20&&Math.abs(player.y-(gy-100))<100){gotCoins.add(i);coins++;emit(player.x+16,player.y, '#ffe45e',12)}}
+if(practice&&cam>checkpoint+1200&&checkpoint<cam-600){checkpoint=cam;emit(player.x,gy-70,'#ffe45e',8)}
+particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=450*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);shake=Math.max(0,shake-dt*25);let pct=Math.min(100,Math.floor(cam/level().length*100));$('#bar').style.width=pct+'%';$('#percent').textContent=pct+'%';if(cam>=level().length){emit(W*.8,H*.4,level().color,40);end(true)}}
+function draw(){let gy=floor(),l=level();ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#080b1d');bg.addColorStop(1,'#171039');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);for(let i=0;i<65;i++){let x=((i*173-cam*.09)%(W+30)+W+30)%(W+30),y=60+(i*47%(gy-70));ctx.fillStyle=i%3?l.color+'55':'#ffffff66';ctx.fillRect(x,y,2,2)}for(let i=0;i<24;i++){let x=((i*91-cam*.16)%(W+100)+W+100)%(W+100)-50,bh=45+i*31%115;ctx.fillStyle=i%2?'#111b3d':'#151438';ctx.fillRect(x,gy-bh-18,48,bh)}ctx.strokeStyle=l.color+'18';for(let x=-(cam*.3%48);x<W;x+=48){ctx.beginPath();ctx.moveTo(x,65);ctx.lineTo(x,gy);ctx.stroke()}ctx.fillStyle='#0b1230';ctx.fillRect(0,gy,W,H-gy);ctx.shadowBlur=18;ctx.shadowColor=l.color;ctx.fillStyle=l.color;ctx.fillRect(0,gy,W,3);ctx.shadowBlur=0;
+for(const ob of l.pattern){let x=ob[1]-cam+player.x;if(x<-100||x>W+100)continue;ctx.save();ctx.shadowBlur=16;ctx.shadowColor=l.accent;ctx.fillStyle=l.accent;ctx.strokeStyle='#fff';if(ob[0]==='portal'){ctx.strokeStyle=l.color;ctx.lineWidth=4;ctx.strokeRect(x,gy-135,24,135)}else{let count=ob[0]==='double'?2:ob[0]==='triple'?3:1;for(let k=0;k<count;k++){let ox=x+k*37;if(ob[0]==='block'){ctx.fillRect(ox,gy-47,39,47);ctx.strokeRect(ox,gy-47,39,47)}else{ctx.beginPath();ctx.moveTo(ox,gy);ctx.lineTo(ox+18,gy-38);ctx.lineTo(ox+36,gy);ctx.closePath();ctx.fill();ctx.stroke()}}}ctx.restore()}
+for(let i=0;i<3;i++){let x=900+i*1450-cam+player.x;if(x>0&&x<W&&!gotCoins.has(i)){ctx.strokeStyle='#ffe45e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,gy-90,10,0,Math.PI*2);ctx.stroke()}}
+let fx=l.length-cam+player.x;if(fx<W+50){ctx.strokeStyle=l.color;ctx.lineWidth=5;ctx.shadowBlur=25;ctx.shadowColor=l.color;ctx.strokeRect(fx-15,gy-140,30,140);ctx.shadowBlur=0}
+ctx.save();ctx.translate(player.x+16,player.y+16);ctx.rotate(player.angle);ctx.shadowBlur=20;ctx.shadowColor=l.color;ctx.fillStyle=mode==='ship'?'#ff43d1':l.color;if(mode==='ship'){ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(-15,-12);ctx.lineTo(-10,0);ctx.lineTo(-15,12);ctx.closePath();ctx.fill()}else{ctx.fillRect(-16,-16,32,32);ctx.strokeStyle='#fff';ctx.strokeRect(-16,-16,32,32);ctx.fillStyle='#09172d';ctx.fillRect(-9,-7,5,7);ctx.fillRect(5,-7,5,7)}ctx.restore();particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size)});ctx.globalAlpha=1;ctx.restore()}
+function frame(t){let dt=Math.min((t-last)/1000||0,.032);last=t;update(dt);draw();requestAnimationFrame(frame)}
+$('#goLevels').onclick=()=>{renderLevels();show('select')};$('#homeBtn').onclick=()=>show('home');$('#practiceToggle').onclick=()=>{practice=!practice;$('#practiceToggle').textContent='PRACTICE: '+(practice?'ON':'OFF')};$('#retry').onclick=()=>start(levelIndex);$('#toSelect').onclick=()=>{renderLevels();show('select');state='menu'};$('#pause').onclick=()=>{if(state==='playing'){state='paused';$('#endTitle').textContent='PAUSED';$('#endDesc').textContent='Take a breath, then continue your run.';$('#endStats').textContent='';$('#retry').textContent='RESUME';$('#retry').onclick=()=>{state='playing';show(null);$('#retry').onclick=()=>start(levelIndex)};show('overlay')}};
+$('#jump').onpointerdown=e=>{e.preventDefault();jump()};canvas.onpointerdown=e=>{e.preventDefault();jump()};window.onkeydown=e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}if(e.code==='Escape'&&state==='playing')$('#pause').click();if(e.code==='Enter'&&state==='menu')show('select')};
+resetRun();requestAnimationFrame(frame);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
