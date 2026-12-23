@@ -75,6 +75,9 @@ try {
   // Editor triple-spike placement, undo/redo, save, import, export, and test.
   await page.locator('#levelGrid [data-page="editor"]').click();
   await page.locator('#editor.active').waitFor();
+  const editorToolValues = await page.locator('#tool option').evaluateAll(options => options.map(option => option.value));
+  assert.equal(new Set(editorToolValues).size, editorToolValues.length, 'editor tool choices must not be duplicated');
+  assert.ok(editorToolValues.includes('triple'), 'triple spike must be selectable');
   await page.locator('#tool').selectOption('triple');
   await page.locator('#editorCanvas').click({ position: { x: 240, y: 260 } });
   await page.locator('#undo').click();
