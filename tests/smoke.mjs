@@ -84,10 +84,18 @@ try {
   await page.locator('#editorTimelineScroll').waitFor({ state: 'visible' });
   assert.ok(Number(await page.locator('#editorTimelineScroll').getAttribute('max')) > 0, 'editor should expose a usable timeline scrollbar');
   await page.locator('#editorCanvas').click({ position: { x: 240, y: 260 } });
-  await page.locator('#undo').click();
+  await page.locator('#tool').selectOption('block');
+  await page.locator('#editorCanvas').click({ position: { x: 440, y: 260 } });
+  await page.keyboard.press('Control+Z');
+  await page.locator('#editorCanvas').click({ position: { x: 240, y: 260 } }); // Select only; this must not erase redo history.
   await page.locator('#redo').click();
   await page.locator('#saveLevel').click();
   await page.locator('#myLevels').getByText('MY FIRST LEVEL').waitFor();
+  const savedObjectCount = await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('neondash-profiles'));
+    return s.profiles.find(p => p.name === 'TestPilot').data.custom[0].objects.length;
+  });
+  assert.equal(savedObjectCount, 2, 'selecting an object must preserve the redo stack');
 
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#exportLevel').click();
