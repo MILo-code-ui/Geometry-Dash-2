@@ -69,11 +69,11 @@ try {
   assert.equal(await page.locator('#resultTitle').textContent(), 'PAUSED');
   await page.locator('#again').click();
   await page.locator('#gameModal.hidden').waitFor();
-  await page.locator('#quit').click();
+  await page.locator('#play [data-page="levels"]').click();
   await page.locator('#levels.active').waitFor();
 
   // Editor triple-spike placement, undo/redo, save, import, export, and test.
-  await page.locator('[data-page="editor"]').first().click();
+  await page.locator('#levelGrid [data-page="editor"]').click();
   await page.locator('#editor.active').waitFor();
   await page.locator('#tool').selectOption('triple');
   await page.locator('#editorCanvas').click({ position: { x: 240, y: 260 } });
@@ -95,7 +95,7 @@ try {
       objects: [{ type: 'triple', x: 400 }]
     }))
   });
-  await page.locator('#editorMessage').waitFor();
+  await page.waitForFunction(() => document.querySelector('#editorMessage')?.textContent.includes('Imported 1 objects'));
   assert.match(await page.locator('#editorMessage').textContent(), /Imported 1 objects/i);
 
   const beforeTestAttempts = await page.evaluate(() => {
