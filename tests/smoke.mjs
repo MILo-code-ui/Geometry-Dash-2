@@ -68,7 +68,7 @@ try {
   await page.locator('#pauseBtn').click();
   assert.equal(await page.locator('#resultTitle').textContent(), 'PAUSED');
   await page.locator('#again').click();
-  await page.locator('#gameModal.hidden').waitFor();
+  await page.locator('#gameModal').waitFor({ state: 'hidden' });
   await page.locator('#play [data-page="levels"]').click();
   await page.locator('#levels.active').waitFor();
 
