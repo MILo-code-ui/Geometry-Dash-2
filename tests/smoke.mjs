@@ -64,11 +64,13 @@ try {
   await page.locator('#startBtn').click();
   await page.locator('[data-stage="0"]').click();
   await page.locator('#play.active').waitFor();
+  assert.equal(await page.locator('#game').evaluate(el => document.activeElement === el), true, 'game canvas should receive keyboard focus when a run starts');
   await page.waitForTimeout(500);
   await page.locator('#pauseBtn').click();
   assert.equal(await page.locator('#resultTitle').textContent(), 'PAUSED');
   await page.locator('#again').click();
   await page.locator('#gameModal').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#game').evaluate(el => document.activeElement === el), true, 'game canvas should regain focus after resume');
   await page.locator('#play [data-page="levels"]').click();
   await page.locator('#levels.active').waitFor();
 
@@ -79,6 +81,8 @@ try {
   assert.equal(new Set(editorToolValues).size, editorToolValues.length, 'editor tool choices must not be duplicated');
   assert.ok(editorToolValues.includes('triple'), 'triple spike must be selectable');
   await page.locator('#tool').selectOption('triple');
+  await page.locator('#editorTimelineScroll').waitFor({ state: 'visible' });
+  assert.ok(Number(await page.locator('#editorTimelineScroll').getAttribute('max')) > 0, 'editor should expose a usable timeline scrollbar');
   await page.locator('#editorCanvas').click({ position: { x: 240, y: 260 } });
   await page.locator('#undo').click();
   await page.locator('#redo').click();
