@@ -41,3 +41,8 @@ Custom levels can be exported as JSON and imported later. Imported files are val
 - Main game: `index.html`
 - No package installation or local server is required; opening the HTML file is sufficient.
 - This project uses original visuals and synthesized sound effects. It does not include Geometry Dash game assets or music.
+
+
+## Automated checks
+
+GitHub Actions runs Chromium browser smoke tests on pushes and pull requests. The suite checks account creation and login, reserved-admin routing, gameplay pause/resume, level-editor placement and history, custom-level save/import/export, test-run statistics, and a narrow mobile layout.
