@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright';
+
+const htmlPath = resolve('index.html');
+const server = createServer(async (_req, res) => {
+  try {
+    const html = await readFile(htmlPath);
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    res.end(html);
+  } catch {
+    res.writeHead(500);
+    res.end('Could not load game');
+  }
+});
+await new Promise((resolveListen, reject) => {
+  server.once('error', reject);
+  server.listen(4173, '127.0.0.1', resolveListen);
+});
+
+let browser;
+const failures = [];
+try {
+  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  page.on('pageerror', error => failures.push(error.message));
+  await page.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.locator('#profile').waitFor({ state: 'visible' });
+
+  // Signup, duplicate-name protection, and normal login.
+  await page.locator('#profileName').fill('TestPilot');
+  await page.locator('#profileForm button[type="submit"]').click();
+  await page.locator('#home.active').waitFor();
+  let store = await page.evaluate(() => JSON.parse(localStorage.getItem('neondash-profiles')));
+  assert.equal(store.profiles.length, 1, 'signup should create one local profile');
+  assert.equal(store.profiles[0].name, 'TestPilot');
+
+  await page.locator('[data-page="profile"]').first().click();
+  await page.locator('#profileName').fill('testpilot');
+  await page.locator('#profileForm button[type="submit"]').click();
+  assert.match(await page.locator('#profileMessage').textContent(), /already exists/i);
+
+  await page.locator('#loginName').fill('TestPilot');
+  await page.locator('#loginForm button[type="submit"]').click();
+  await page.locator('#home.active').waitFor();
+
+  // Reserved administrator name must stop at the secure-verification placeholder.
+  await page.locator('[data-page="profile"]').first().click();
+  await page.locator('#loginName').fill('Nguyen Long');
+  await page.locator('#loginForm button[type="submit"]').click();
+  await page.locator('#adminGate').waitFor({ state: 'visible' });
+  assert.match(await page.locator('#adminGateStatus').textContent(), /unavailable/i);
+  store = await page.evaluate(() => JSON.parse(localStorage.getItem('neondash-profiles')));
+  assert.equal(store.activeId, null, 'admin-name attempt must not create a normal session');
+
+  await page.locator('#loginName').fill('TestPilot');
+  await page.locator('#loginForm button[type="submit"]').click();
+  await page.locator('#home.active').waitFor();
+
+  // Official level, pause/resume, and exit.
+  await page.locator('#startBtn').click();
+  await page.locator('[data-stage="0"]').click();
+  await page.locator('#play.active').waitFor();
+  await page.waitForTimeout(500);
+  await page.locator('#pauseBtn').click();
+  assert.equal(await page.locator('#resultTitle').textContent(), 'PAUSED');
+  await page.locator('#again').click();
+  await page.locator('#gameModal.hidden').waitFor();
+  await page.locator('#quit').click();
+  await page.locator('#levels.active').waitFor();
+
+  // Editor triple-spike placement, undo/redo, save, import, export, and test.
+  await page.locator('[data-page="editor"]').first().click();
+  await page.locator('#editor.active').waitFor();
+  await page.locator('#tool').selectOption('triple');
+  await page.locator('#editorCanvas').click({ position: { x: 240, y: 260 } });
+  await page.locator('#undo').click();
+  await page.locator('#redo').click();
+  await page.locator('#saveLevel').click();
+  await page.locator('#myLevels').getByText('MY FIRST LEVEL').waitFor();
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#exportLevel').click();
+  const download = await downloadPromise;
+  assert.match(download.suggestedFilename(), /\.json$/i);
+
+  await page.locator('#importLevel').setInputFiles({
+    name: 'smoke-test-level.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({
+      name: 'IMPORTED TEST',
+      objects: [{ type: 'triple', x: 400 }]
+    }))
+  });
+  await page.locator('#editorMessage').waitFor();
+  assert.match(await page.locator('#editorMessage').textContent(), /Imported 1 objects/i);
+
+  const beforeTestAttempts = await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('neondash-profiles'));
+    return s.profiles.find(p => p.name === 'TestPilot').data.stats.attempts;
+  });
+  await page.locator('#testLevel').click();
+  await page.locator('#play.active').waitFor();
+  assert.equal(await page.locator('#playingName').textContent(), 'IMPORTED TEST');
+  const afterTestAttempts = await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('neondash-profiles'));
+    return s.profiles.find(p => p.name === 'TestPilot').data.stats.attempts;
+  });
+  assert.equal(afterTestAttempts, beforeTestAttempts, 'editor test runs must not increase attempts');
+
+  // A narrow viewport must still load and allow account creation.
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  mobile.on('pageerror', error => failures.push('mobile: ' + error.message));
+  await mobile.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await mobile.locator('#profileName').fill('MobilePilot');
+  await mobile.locator('#profileForm button[type="submit"]').click();
+  await mobile.locator('#home.active').waitFor();
+  assert.equal(await mobile.locator('#app').evaluate(el => el.scrollWidth <= window.innerWidth), true,
+    'mobile layout should not overflow horizontally');
+
+  assert.deepEqual(failures, [], 'browser should not produce uncaught JavaScript errors');
+  console.log('NEON DASH browser smoke tests passed.');
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolveClose => server.close(resolveClose));
+}
