@@ -106,12 +106,20 @@ try {
     name: 'smoke-test-level.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({
-      name: 'IMPORTED TEST',
-      objects: [{ type: 'triple', x: 400 }]
+      name: 'MODE GAUNTLET',
+      objects: [
+        { type: 'portal', x: 0, mode: 'ship' },
+        { type: 'portal', x: 300, mode: 'ball' },
+        { type: 'portal', x: 600, mode: 'ufo' },
+        { type: 'portal', x: 900, mode: 'wave' },
+        { type: 'portal', x: 1200, mode: 'robot' },
+        { type: 'portal', x: 1500, mode: 'spider' },
+        { type: 'portal', x: 1800, mode: 'cube' }
+      ]
     }))
   });
-  await page.waitForFunction(() => document.querySelector('#editorMessage')?.textContent.includes('Imported 1 objects'));
-  assert.match(await page.locator('#editorMessage').textContent(), /Imported 1 objects/i);
+  await page.waitForFunction(() => document.querySelector('#editorMessage')?.textContent.includes('Imported 7 objects'));
+  assert.match(await page.locator('#editorMessage').textContent(), /Imported 7 objects/i);
 
   const beforeTestAttempts = await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('neondash-profiles'));
@@ -119,7 +127,10 @@ try {
   });
   await page.locator('#testLevel').click();
   await page.locator('#play.active').waitFor();
-  assert.equal(await page.locator('#playingName').textContent(), 'IMPORTED TEST');
+  assert.equal(await page.locator('#playingName').textContent(), 'MODE GAUNTLET');
+  for (const mode of ['SHIP MODE', 'BALL MODE', 'UFO MODE', 'WAVE MODE', 'ROBOT MODE', 'SPIDER MODE', 'CUBE MODE']) {
+    await page.waitForFunction(expected => document.querySelector('#modeLabel')?.textContent === expected, mode, { timeout: 5000 });
+  }
   const afterTestAttempts = await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('neondash-profiles'));
     return s.profiles.find(p => p.name === 'TestPilot').data.stats.attempts;
